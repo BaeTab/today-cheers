@@ -19,7 +19,7 @@ The project focuses on **Premium Aesthetics** and **Emotional Interaction**. Eve
 - **Styling**: Vanilla CSS (Custom Glassmorphism Design System)
 - **Animations**: Framer Motion
 - **Backend/DB**: Firebase (Authentication, Firestore, Storage)
-- **UX/UI**: Lucide React Icons, Canvas Confetti
+- **UX/UI**: Lucide React Icons, Canvas Confetti!
 
 ## 🌟 Key Features
 
