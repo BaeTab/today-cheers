@@ -1,0 +1,18 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /memories/{memoryId} {
+      // 생성: 인증된 사용자가 자신의 UID를 userId 필드에 넣을 때만 허용
+      allow create: if request.auth != null && request.auth.uid == request.resource.data.userId;
+      
+      // 읽기 (단일 문서 및 쿼리 리스트): 문서의 소유자이거나 관리자일 때 허용
+      allow read: if request.auth != null && (
+        request.auth.uid == resource.data.userId || 
+        request.auth.token.email == 'bhwoo48@gmail.com'
+      );
+      
+      // 수정 및 삭제: 문서의 소유자만 허용
+      allow update, delete: if request.auth != null && request.auth.uid == resource.data.userId;
+    }
+  }
+}
